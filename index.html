@@ -225,29 +225,18 @@
 
                     <!-- اختيار المحرك -->
                     <div class="space-y-2">
-                        <label class="text-xs font-bold text-slate-300 block">محرك التوليد المجاني</label>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <label class="cursor-pointer">
-                                <input type="radio" name="imageEngine" value="pollinations_flux" checked class="peer sr-only">
-                                <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/10 transition-all">
-                                    <div class="flex items-center justify-between mb-1">
-                                        <span class="text-xs font-extrabold text-white">Pollinations Flux</span>
-                                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">دقة عالية</span>
-                                    </div>
-                                    <p class="text-[11px] text-slate-400">محرك Flux المجاني للتفاصيل الواقعية والفنية</p>
-                                </div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="imageEngine" value="pollinations_turbo" class="peer sr-only">
-                                <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 peer-checked:border-purple-500 peer-checked:bg-purple-500/10 transition-all">
-                                    <div class="flex items-center justify-between mb-1">
-                                        <span class="text-xs font-extrabold text-white">Turbo Fast AI</span>
-                                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">فوري</span>
-                                    </div>
-                                    <p class="text-[11px] text-slate-400">استجابة فائقة السرعة للتجارب السريعة</p>
-                                </div>
-                            </label>
+                        <div class="flex items-center justify-between">
+                            <label for="imageModelSelect" class="text-xs font-bold text-slate-300">نموذج الذكاء الاصطناعي للصور (Model)</label>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold">اختر النموذج</span>
                         </div>
+                        <select id="imageModelSelect" class="w-full rounded-xl bg-slate-950/90 border border-slate-800 focus:border-cyan-500 px-3.5 py-2.5 text-sm text-white outline-none">
+                            <option value="flux" selected>✨ Flux.1 (الأقوى والأكثر توازناً)</option>
+                            <option value="flux-realism">📸 Flux Realism (للتصوير الفوتوغرافي الواقعي)</option>
+                            <option value="flux-anime">🎌 Flux Anime (للأنمي والرسوم اليابانية)</option>
+                            <option value="flux-3d">🧊 Flux 3D (للتصاميم ثلاثية الأبعاد)</option>
+                            <option value="any-dark">🌑 Any Dark (للفن الدرامي والخيال المظلم)</option>
+                            <option value="turbo">⚡ Turbo Fast (توليد فائق السرعة)</option>
+                        </select>
                     </div>
 
                     <!-- زر التوليد -->
@@ -439,13 +428,26 @@
         <!-- 3. قسم المحادثة الذكية (Free AI Chat)                     -->
         <!-- ========================================================= -->
         <section id="section-chat" class="tab-section hidden space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div>
                     <h2 class="text-2xl font-extrabold text-white">المساعد الذكي <span class="gradient-text">المفتوح مجاناً</span></h2>
-                    <p class="text-xs sm:text-sm text-slate-400">اسأل عن أي شيء، اكتب أكواداً، أو صغ سيناريوهات وأوصافاً إبداعية فوراً.</p>
+                    <p class="text-xs sm:text-sm text-slate-400">اختر نموذج الذكاء الاصطناعي المفضل لديك وابدأ المحادثة فوراً بدون حساب.</p>
                 </div>
 
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <!-- اختيار نموذج الذكاء الاصطناعي للمحادثة -->
+                    <div class="flex items-center gap-1.5 bg-slate-900 border border-indigo-500/40 rounded-xl px-2.5 py-1.5">
+                        <i data-lucide="cpu" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+                        <select id="chatModelSelect" onchange="onChatModelChange()" class="bg-transparent text-xs font-bold text-white outline-none cursor-pointer">
+                            <option value="openai" class="bg-slate-900">🤖 GPT-4o Mini (متوازن وذكي)</option>
+                            <option value="deepseek" class="bg-slate-900">🧠 DeepSeek V3 (تحليل ومنطق قوي)</option>
+                            <option value="deepseek-r1" class="bg-slate-900">💡 DeepSeek R1 (تفكير عميق)</option>
+                            <option value="qwen" class="bg-slate-900">🐉 Qwen 2.5 (ممتاز للعربية والبرمجة)</option>
+                            <option value="llama" class="bg-slate-900">🦙 Llama 3.3 70B (سريع ومفتوح)</option>
+                            <option value="mistral" class="bg-slate-900">🌪️ Mistral Nemo (خفيف وسريع)</option>
+                        </select>
+                    </div>
+
                     <select id="chatPersona" class="rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 text-xs font-bold text-slate-200 outline-none">
                         <option value="أنت مساعد ذكاء اصطناعي عربي ذكي، دقيق، ومفيد. أجب بلغة عربية واضحة ومنظمة.">مساعد شامل</option>
                         <option value="أنت مبرمج خبير ومهندس برمجيات محترف. اكتب أكواداً نظيفة ومشروحة بدقة.">خبير برمجة</option>
@@ -724,7 +726,7 @@
         // =========================================================
         // دالة موحدة للذكاء الاصطناعي النصي المجاني بدون مفتاح
         // =========================================================
-        async function callFreeTextAI(messages, systemPrompt = '') {
+        async function callFreeTextAI(messages, systemPrompt = '', selectedModel = 'openai') {
             if (userApiKey) {
                 try {
                     const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(userApiKey)}`;
@@ -766,7 +768,7 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     messages: formattedMessages,
-                    model: 'openai',
+                    model: selectedModel || 'openai',
                     seed: Math.floor(Math.random() * 100000)
                 })
             });
@@ -822,7 +824,9 @@
                 return;
             }
 
-            const engine = document.querySelector('input[name="imageEngine"]:checked').value;
+            const modelSelectEl = document.getElementById('imageModelSelect');
+            const modelParam = modelSelectEl ? modelSelectEl.value : 'flux';
+            const modelLabel = modelSelectEl ? modelSelectEl.options[modelSelectEl.selectedIndex].text.replace(/^[^\s]+\s/, '') : 'Flux.1';
             const style = document.getElementById('imageStyle').value;
             const ratio = document.getElementById('imageRatio').value;
 
@@ -854,8 +858,7 @@
                     } catch (e) {}
                 }
 
-                const modelParam = engine === 'pollinations_turbo' ? 'turbo' : 'flux';
-                badge.textContent = engine === 'pollinations_turbo' ? 'Turbo AI (مجاني)' : 'Pollinations Flux (مجاني)';
+                badge.textContent = `${modelLabel} (مجاني)`;
 
                 let width = 1024, height = 1024;
                 if (ratio === '16:9') { width = 1280; height = 720; }
@@ -1171,22 +1174,14 @@
             } finally {
                 overlay.classList.add('hidden');
                 overlay.classList.remove('flex');
-                btn.disabled = false;
-            }
+        function onChatModelChange() {
+            const select = document.getElementById('chatModelSelect');
+            if (!select) return;
+            const label = select.options[select.selectedIndex].text;
+            showToast(`تم التبديل إلى نموذج: ${label}`, 'info');
         }
 
-        // =========================================================
-        // 3. وظائف قسم المحادثة الذكية (Chat)
-        // =========================================================
-        function escapeHTML(str) {
-            return str
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/\n/g, '<br>');
-        }
-
-        function appendChatBubble(role, text) {
+        function appendChatBubble(role, text, modelBadge = '') {
             const messagesBox = document.getElementById('chatMessages');
             const wrapper = document.createElement('div');
 
@@ -1198,13 +1193,17 @@
                     </div>
                 `;
             } else {
+                const badgeHTML = modelBadge
+                    ? `<div class="text-[10px] font-bold text-indigo-300 mb-1.5 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span><span>${modelBadge}</span></div>`
+                    : '';
                 wrapper.className = 'flex items-start gap-3 max-w-3xl';
                 wrapper.innerHTML = `
                     <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-cyan-500 flex items-center justify-center shrink-0">
                         <i data-lucide="bot" class="w-5 h-5 text-white"></i>
                     </div>
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl rounded-tr-none px-4 py-3 text-sm text-slate-200 leading-relaxed">
-                        ${escapeHTML(text)}
+                        ${badgeHTML}
+                        <div>${escapeHTML(text)}</div>
                     </div>
                 `;
             }
@@ -1220,6 +1219,9 @@
             const sendBtn = document.getElementById('chatSendBtn');
             const messagesBox = document.getElementById('chatMessages');
             const persona = document.getElementById('chatPersona').value;
+            const modelSelect = document.getElementById('chatModelSelect');
+            const selectedModel = modelSelect ? modelSelect.value : 'openai';
+            const selectedModelName = modelSelect ? modelSelect.options[modelSelect.selectedIndex].text.split('(')[0].trim() : 'AI';
 
             const text = input.value.trim();
             if (!text) return;
@@ -1238,7 +1240,8 @@
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-cyan-500 flex items-center justify-center shrink-0">
                     <i data-lucide="bot" class="w-5 h-5 text-white"></i>
                 </div>
-                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl rounded-tr-none px-4 py-3 text-sm text-slate-400 flex items-center gap-1.5">
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl rounded-tr-none px-4 py-3 text-sm text-slate-400 flex items-center gap-2">
+                    <span class="text-xs text-indigo-300 font-bold">${selectedModelName}</span>
                     <span class="w-2 h-2 bg-indigo-400 rounded-full animate-bounce"></span>
                     <span class="w-2 h-2 bg-indigo-400 rounded-full animate-bounce" style="animation-delay: 0.15s"></span>
                     <span class="w-2 h-2 bg-indigo-400 rounded-full animate-bounce" style="animation-delay: 0.3s"></span>
@@ -1249,14 +1252,14 @@
             if (window.lucide) lucide.createIcons();
 
             try {
-                const reply = await callFreeTextAI(chatHistory, persona);
+                const reply = await callFreeTextAI(chatHistory, persona, selectedModel);
                 document.getElementById(typingId)?.remove();
                 const finalReply = reply || 'عذراً، لم أتمكن من صياغة رد واضح. حاول مرة أخرى.';
-                appendChatBubble('model', finalReply);
+                appendChatBubble('model', finalReply, userApiKey ? 'Gemini 2.5 Flash (مفتاحك الخاص)' : selectedModelName);
                 chatHistory.push({ role: 'assistant', content: finalReply });
             } catch (err) {
                 document.getElementById(typingId)?.remove();
-                appendChatBubble('model', 'حدث ضغط مؤقت على الخدمة المجانية. يرجى المحاولة مرة أخرى.');
+                appendChatBubble('model', 'حدث ضغط مؤقت على هذا النموذج. جرب اختيار نموذج آخر من القائمة أو المحاولة مجدداً.');
             } finally {
                 sendBtn.disabled = false;
                 input.focus();
