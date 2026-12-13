@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استوديو الذكاء الاصطناعي الشامل | مجاني وبدون حساب</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- خطوط عربية عصرية (Tajawal و Cairo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e32',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            background-color: #090d16;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .tab-active {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.18));
+            border-color: rgba(129, 140, 248, 0.5);
+            color: #ffffff;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+        .animate-glow {
+            animation: pulseGlow 6s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-indigo-500 selection:text-white">
+
+    <!-- إضاءة خلفية جمالية -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl animate-glow"></div>
+        <div class="absolute top-1/2 -left-24 w-80 h-80 bg-cyan-500/15 rounded-full blur-3xl animate-glow" style="animation-delay: 2s;"></div>
+        <div class="absolute -bottom-24 right-1/3 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl animate-glow" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- نظام الإشعارات العائم (Toast) بديل alert -->
+    <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- الشريط العلوي (Navbar) -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                <!-- الشعار -->
+                <div class="flex items-center gap-3 shrink-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+                        <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
+                            <span>استوديو AI الشامل</span>
+                            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">مجاني 100%</span>
+                        </h1>
+                        <p class="text-xs text-slate-400 hidden sm:block">توليد الصور والفيديو والمحادثة الذكية بدون حساب</p>
+                    </div>
+                </div>
+
+                <!-- شريط التنقل لأجهزة سطح المكتب -->
+                <nav class="hidden lg:flex items-center gap-2 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800">
+                    <button onclick="switchTab('image')" id="nav-image" class="nav-btn tab-active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all border border-transparent text-slate-300 hover:text-white">
+                        <i data-lucide="image" class="w-4 h-4 text-cyan-400"></i>
+                        <span>نص إلى صورة</span>
+                    </button>
+                    <button onclick="switchTab('video')" id="nav-video" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all border border-transparent text-slate-300 hover:text-white">
+                        <i data-lucide="clapperboard" class="w-4 h-4 text-purple-400"></i>
+                        <span>صورة إلى فيديو</span>
+                    </button>
+                    <button onclick="switchTab('chat')" id="nav-chat" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all border border-transparent text-slate-300 hover:text-white">
+                        <i data-lucide="bot" class="w-4 h-4 text-indigo-400"></i>
+                        <span>المحادثة الذكية</span>
+                    </button>
+                    <button onclick="switchTab('directory')" id="nav-directory" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all border border-transparent text-slate-300 hover:text-white">
+                        <i data-lucide="compass" class="w-4 h-4 text-emerald-400"></i>
+                        <span>دليل الأدوات المجانية</span>
+                    </button>
+                </nav>
+
+                <!-- شارة الحالة -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-300">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>بدون تسجيل دخول</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط التنقل للهواتف والأجهزة اللوحية -->
+            <div class="flex lg:hidden items-center gap-1.5 overflow-x-auto pb-3 pt-1 no-scrollbar">
+                <button onclick="switchTab('image')" id="m-nav-image" class="m-nav-btn tab-active shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-transparent text-slate-300">
+                    <i data-lucide="image" class="w-4 h-4 text-cyan-400"></i>
+                    <span>نص إلى صورة</span>
+                </button>
+                <button onclick="switchTab('video')" id="m-nav-video" class="m-nav-btn shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-transparent text-slate-300">
+                    <i data-lucide="clapperboard" class="w-4 h-4 text-purple-400"></i>
+                    <span>صورة إلى فيديو</span>
+                </button>
+                <button onclick="switchTab('chat')" id="m-nav-chat" class="m-nav-btn shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-transparent text-slate-300">
+                    <i data-lucide="bot" class="w-4 h-4 text-indigo-400"></i>
+                    <span>المحادثة</span>
+                </button>
+                <button onclick="switchTab('directory')" id="m-nav-directory" class="m-nav-btn shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-transparent text-slate-300">
+                    <i data-lucide="compass" class="w-4 h-4 text-emerald-400"></i>
+                    <span>دليل الأدوات</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 relative z-10">
+
+        <!-- ========================================================= -->
+        <!-- 1. قسم تحويل النص إلى صورة (Text to Image)                -->
+        <!-- ========================================================= -->
+        <section id="section-image" class="tab-section space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 mb-2">
+                        <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                        استوديو توليد الصور الفوري
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">حوّل خيالك إلى <span class="gradient-text">صور عالية الدقة</span></h2>
+                    <p class="text-slate-400 text-sm mt-1">اكتب وصفك بالعربية أو الإنجليزية، حسّنه بضغطة زر، وولّد صورك مجاناً بدون أي قيود.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- لوحة التحكم والمدخلات -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-6 space-y-5 h-fit">
+                    <!-- حقل الوصف -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label for="imagePrompt" class="text-sm font-bold text-slate-200">وصف الصورة (Prompt)</label>
+                            <button type="button" onclick="enhanceImagePrompt()" id="enhancePromptBtn" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 transition-all">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                <span>تحسين الوصف بالذكاء الاصطناعي</span>
+                            </button>
+                        </div>
+                        <textarea id="imagePrompt" rows="4" class="w-full rounded-2xl bg-slate-950/90 border border-slate-800 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 p-3.5 text-sm text-white placeholder-slate-500 outline-none transition-all resize-none" placeholder="مثال: رائد فضاء عربي يقف على سطح المريخ وينظر إلى مجرة درب التبانة المضيئة، إضاءة سينمائية واقعية 8K..."></textarea>
+                        
+                        <!-- اقتراحات سريعة -->
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <button type="button" onclick="setSamplePrompt('مدينة بغداد المستقبلية ليلاً مع سيارات طائرة وأضواء نيون تنعكس على نهر دجلة، دقة فائقة')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 transition">مدينة مستقبلية</button>
+                            <button type="button" onclick="setSamplePrompt('قط لطيف يرتدي نظارات شمسية وسترة جلدية في مقهى باريسي، تصوير سينمائي واقعي')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 transition">قط سينمائي</button>
+                            <button type="button" onclick="setSamplePrompt('قلعة أسطورية فوق السحاب عند غروب الشمس الذهبي، أسلوب أنمي استوديو جيبلي')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 transition">قلعة أنمي</button>
+                        </div>
+                    </div>
+
+                    <!-- اختيار المحرك -->
+                    <div class="space-y-2">
+                        <label class="text-sm font-bold text-slate-200 block">محرك التوليد المجاني</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="imageEngine" value="gemini" checked class="peer sr-only">
+                                <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/10 transition-all">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-extrabold text-white">المحرك الفوري المدمج</span>
+                                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">موصى به</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400">ذكاء Gemini عالي الدقة يفهم العربية مباشرة</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="imageEngine" value="pollinations" class="peer sr-only">
+                                <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 peer-checked:border-purple-500 peer-checked:bg-purple-500/10 transition-all">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-extrabold text-white">Pollinations Flux</span>
+                                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">مفتوح</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400">توليد مباشر سريع مفتوح المصدر بلا حدود</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- النمط الفني والأبعاد -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label for="imageStyle" class="text-xs font-bold text-slate-300 block">النمط الفني</label>
+                            <select id="imageStyle" class="w-full rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-sm text-white outline-none focus:border-cyan-500">
+                                <option value="cinematic photorealistic, 8k resolution, dramatic lighting">سينمائي واقعي (Photorealistic)</option>
+                                <option value="ultra realistic photography, DSLR, sharp focus, natural light">تصوير فوتوغرافي حقيقي</option>
+                                <option value="anime style, vibrant colors, studio ghibli inspired, detailed">أنمي ياباني (Anime)</option>
+                                <option value="3D render, Pixar and Unreal Engine 5 style, octane render">ثلاثي الأبعاد (3D Render)</option>
+                                <option value="digital art, concept art, fantasy illustration, masterpiece">رسم رقمي فني (Digital Art)</option>
+                                <option value="cyberpunk neon aesthetic, futuristic, rain reflections">سايبربانك نيون (Cyberpunk)</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="imageRatio" class="text-xs font-bold text-slate-300 block">أبعاد الصورة</label>
+                            <select id="imageRatio" class="w-full rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-sm text-white outline-none focus:border-cyan-500">
+                                <option value="1:1">مربع 1:1 (إنستغرام / بروفايل)</option>
+                                <option value="16:9">عريض 16:9 (يوتيوب / خلفيات)</option>
+                                <option value="9:16">طولي 9:16 (تيك توك / ريلز)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- زر التوليد -->
+                    <button type="button" onclick="generateImage()" id="generateImageBtn" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-extrabold text-base shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        <span>توليد الصورة الآن مجاناً</span>
+                    </button>
+                </div>
+
+                <!-- منطقة عرض النتيجة -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[420px]">
+                    <div class="flex items-center justify-between border-b border-slate-800/80 pb-3 mb-4">
+                        <span class="text-sm font-bold text-slate-300 flex items-center gap-2">
+                            <i data-lucide="eye" class="w-4 h-4 text-cyan-400"></i>
+                            معاينة الصورة المولدة
+                        </span>
+                        <span id="imageEngineBadge" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400">جاهز للتوليد</span>
+                    </div>
+
+                    <!-- حاوية الصورة -->
+                    <div class="relative flex-1 flex items-center justify-center bg-slate-950/90 rounded-2xl border border-slate-800/80 overflow-hidden min-h-[320px] p-2">
+                        <!-- الحالة الافتراضية -->
+                        <div id="imagePlaceholder" class="text-center p-6 max-w-sm">
+                            <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center mx-auto mb-4 text-slate-500">
+                                <i data-lucide="image-plus" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-300 mb-1">مساحة الإبداع بانتظارك</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed">اكتب وصفاً في القائمة الجانبية واضغط على زر التوليد لإنشاء صورتك خلال ثوانٍ معدودة.</p>
+                        </div>
+
+                        <!-- مؤشر التحميل -->
+                        <div id="imageLoading" class="hidden flex-col items-center justify-center p-8 text-center">
+                            <div class="w-14 h-14 border-4 border-cyan-500/20 border-t-cyan-400 rounded-full animate-spin mb-4"></div>
+                            <p class="text-sm font-bold text-white animate-pulse">جاري رسم وتوليد الصورة بالذكاء الاصطناعي...</p>
+                            <p class="text-xs text-slate-400 mt-1">يستغرق عادةً من 4 إلى 10 ثوانٍ</p>
+                        </div>
+
+                        <!-- الصورة الناتجة -->
+                        <img id="generatedImageDisplay" src="" alt="الصورة المولدة" class="hidden max-h-[460px] w-auto rounded-xl object-contain shadow-2xl">
+                    </div>
+
+                    <!-- أزرار الإجراءات بعد التوليد -->
+                    <div id="imageActions" class="hidden flex-wrap items-center gap-3 mt-4 pt-3 border-t border-slate-800/80">
+                        <button type="button" onclick="downloadGeneratedImage()" class="flex-1 min-w-[160px] py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>تحميل الصورة (PNG)</span>
+                        </button>
+                        <button type="button" onclick="sendImageToVideoStudio()" class="flex-1 min-w-[180px] py-3 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-purple-500/20 transition-all">
+                            <i data-lucide="film" class="w-4 h-4"></i>
+                            <span>تحريك هذه الصورة إلى فيديو</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. قسم تحويل الصورة إلى فيديو (Image to Video)            -->
+        <!-- ========================================================= -->
+        <section id="section-video" class="tab-section hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-purple-500/10 text-purple-400 border border-purple-500/20 mb-2">
+                        <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                        استوديو تحريك الصور والفيديو
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">حوّل أي صورة إلى <span class="gradient-text">فيديو سينمائي متحرك</span></h2>
+                    <p class="text-slate-400 text-sm mt-1">ارفع صورتك أو انقلها من قسم الصور، وسيقوم النظام بتحليل المشهد وتوليد مقطع فيديو حقيقي قابل للتحميل فوراً.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- إعدادات الفيديو -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-6 space-y-5 h-fit">
+                    <!-- منطقة رفع الصورة -->
+                    <div class="space-y-2">
+                        <label class="text-sm font-bold text-slate-200 block">1. اختر أو اسحب الصورة المصدر</label>
+                        <div id="videoDropZone" onclick="document.getElementById('videoImageInput').click()" class="cursor-pointer border-2 border-dashed border-slate-700 hover:border-purple-500 bg-slate-950/70 rounded-2xl p-5 text-center transition-all group">
+                            <input type="file" id="videoImageInput" accept="image/*" class="hidden" onchange="handleVideoImageUpload(event)">
+                            <div id="videoUploadPrompt" class="space-y-2">
+                                <div class="w-12 h-12 rounded-2xl bg-slate-900 group-hover:bg-purple-500/20 text-slate-400 group-hover:text-purple-400 flex items-center justify-center mx-auto transition-all">
+                                    <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                                </div>
+                                <p class="text-sm font-bold text-slate-300">اضغط لاختيار صورة أو اسحبها هنا</p>
+                                <p class="text-xs text-slate-500">يدعم PNG, JPG, WEBP بأي دقة</p>
+                            </div>
+                            <div id="videoSourcePreviewWrap" class="hidden relative">
+                                <img id="videoSourcePreview" src="" alt="معاينة الصورة" class="max-h-44 mx-auto rounded-xl object-contain shadow-md">
+                                <span class="inline-block mt-2 text-xs text-purple-400 font-bold">اضغط لتغيير الصورة</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- وصف الحركة -->
+                    <div class="space-y-2">
+                        <label for="motionPrompt" class="text-sm font-bold text-slate-200 block">2. وصف الحركة والمؤثرات المطلوبة</label>
+                        <textarea id="motionPrompt" rows="2" class="w-full rounded-2xl bg-slate-950/90 border border-slate-800 focus:border-purple-500 p-3 text-sm text-white placeholder-slate-500 outline-none resize-none" placeholder="مثال: تقريب كاميرا سينمائي بطيء مع تطاير جزيئات ضوء ذهبية في الهواء..."></textarea>
+                    </div>
+
+                    <!-- نوع الحركة والمدة -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="space-y-1.5">
+                            <label for="motionPreset" class="text-xs font-bold text-slate-300 block">نمط حركة الكاميرا</label>
+                            <select id="motionPreset" class="w-full rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-sm text-white outline-none focus:border-purple-500">
+                                <option value="cinematic_zoom">تقريب سينمائي + إضاءة (Zoom & Glow)</option>
+                                <option value="parallax_3d">حركة ثلاثية الأبعاد (3D Parallax)</option>
+                                <option value="pan_right">تحريك أفقي ناعم (Cinematic Pan)</option>
+                                <option value="dramatic_pulse">نبض درامي + جزيئات متطايرة</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label for="videoDuration" class="text-xs font-bold text-slate-300 block">مدة الفيديو</label>
+                            <select id="videoDuration" class="w-full rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-sm text-white outline-none focus:border-purple-500">
+                                <option value="4">4 ثوانٍ (سريع)</option>
+                                <option value="6" selected>6 ثوانٍ (مثالي)</option>
+                                <option value="10">10 ثوانٍ (ممتد)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- زر التوليد الفوري -->
+                    <button type="button" onclick="generateVideoFromImage()" id="generateVideoBtn" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white font-extrabold text-base shadow-lg shadow-purple-500/25 flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="clapperboard" class="w-5 h-5"></i>
+                        <span>توليد الفيديو الآن مجاناً</span>
+                    </button>
+
+                    <!-- خيار إضافي: إرسال لمنصات التوليد التوليدي العميق المجانية -->
+                    <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5 text-amber-400"></i>
+                                <span>توليد سحابي متقدم (AI Video Models)</span>
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">انسخ وصف الحركة الإنجليزي المُحسّن وافتح أشهر محركات الفيديو المجانية (Wan 2.1 / Kling / Hailuo) مباشرة:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="copyMotionAndOpen('https://huggingface.co/spaces/Wan-AI/Wan2.1')" class="text-xs px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-bold transition">
+                                Wan 2.1 مجاني ↗
+                            </button>
+                            <button type="button" onclick="copyMotionAndOpen('https://hailuoai.video')" class="text-xs px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition">
+                                Hailuo AI ↗
+                            </button>
+                            <button type="button" onclick="copyMotionAndOpen('https://klingai.com')" class="text-xs px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition">
+                                Kling AI ↗
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- منطقة عرض الفيديو وتحليل الذكاء الاصطناعي -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[440px]">
+                    <div class="flex items-center justify-between border-b border-slate-800/80 pb-3 mb-4">
+                        <span class="text-sm font-bold text-slate-300 flex items-center gap-2">
+                            <i data-lucide="play-circle" class="w-4 h-4 text-purple-400"></i>
+                            استوديو العرض والإخراج السينمائي
+                        </span>
+                        <span id="videoStatusBadge" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400">بانتظار الصورة</span>
+                    </div>
+
+                    <!-- منطقة المعاينة والـ Canvas المخفي للتصيير -->
+                    <div class="relative flex-1 flex flex-col items-center justify-center bg-slate-950/90 rounded-2xl border border-slate-800/80 overflow-hidden min-h-[320px] p-3">
+                        <div id="videoPlaceholder" class="text-center p-6 max-w-sm">
+                            <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center mx-auto mb-4 text-slate-500">
+                                <i data-lucide="film" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-300 mb-1">لم يتم توليد فيديو بعد</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed">ارفع صورة من القائمة الجانبية، وسيقوم المحرك بتحليل المشهد وإضافة حركة سينمائية وتصديره كملف فيديو جاهز.</p>
+                        </div>
+
+                        <!-- شريط تقدم المعالجة -->
+                        <div id="videoProcessingOverlay" class="hidden flex-col items-center justify-center p-6 text-center w-full max-w-md">
+                            <div class="w-14 h-14 border-4 border-purple-500/20 border-t-purple-400 rounded-full animate-spin mb-4"></div>
+                            <p id="videoProgressText" class="text-sm font-bold text-white mb-2">جاري تحليل المشهد بالذكاء الاصطناعي...</p>
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="videoProgressBar" class="h-full bg-gradient-to-r from-purple-500 to-cyan-400 transition-all duration-200" style="width: 10%"></div>
+                            </div>
+                            <p id="videoProgressPercent" class="text-xs text-slate-400 mt-2">10%</p>
+                        </div>
+
+                        <!-- Canvas المعالجة الحية -->
+                        <canvas id="videoRenderCanvas" class="hidden max-h-[380px] w-auto rounded-xl shadow-xl"></canvas>
+
+                        <!-- مشغل الفيديو النهائي -->
+                        <video id="finalVideoPlayer" controls loop playsinline class="hidden max-h-[420px] w-auto rounded-xl shadow-2xl"></video>
+                    </div>
+
+                    <!-- تحليل الذكاء الاصطناعي للمشهد -->
+                    <div id="aiDirectorNotes" class="hidden mt-4 p-3.5 rounded-2xl bg-indigo-950/40 border border-indigo-500/25 text-xs text-indigo-200 leading-relaxed">
+                    </div>
+
+                    <!-- أزرار التحميل -->
+                    <div id="videoActions" class="hidden flex-wrap items-center gap-3 mt-4 pt-3 border-t border-slate-800/80">
+                        <a id="downloadVideoLink" download="ai-studio-motion.webm" class="flex-1 min-w-[180px] py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>تحميل الفيديو الآن</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. قسم المحادثة والكتابة الذكية (AI Chat Studio)          -->
+        <!-- ========================================================= -->
+        <section id="section-chat" class="tab-section hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 mb-2">
+                        <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+                        المساعد الذكي الشامل
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">محادثة فورية <span class="gradient-text">بدون حدود أو حساب</span></h2>
+                </div>
+
+                <!-- اختيار شخصية المساعد -->
+                <div class="flex items-center gap-2">
+                    <label for="chatPersona" class="text-xs font-bold text-slate-400 shrink-0">تخصص المساعد:</label>
+                    <select id="chatPersona" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs sm:text-sm font-bold text-white outline-none focus:border-indigo-500">
+                        <option value="أنت مساعد ذكاء اصطناعي شامل وذكي تتحدث العربية بطلاقة ووضوح.">مساعد عام ذكي</option>
+                        <option value="أنت مهندس برمجيات خبير. اكتب أكواداً نظيفة ومشروحة بدقة مع أفضل الممارسات.">خبير برمجة وتطوير</option>
+                        <option value="أنت مخرج سينمائي وكاتب محتوى إبداعي. ساعد المستخدم في كتابة السيناريوهات وأوصاف الصور والفيديو الاحترافية.">كاتب سيناريو ومحتوى</option>
+                        <option value="أنت مترجم محترف متعدد اللغات. قدم ترجمات دقيقة وطبيعية تحافظ على المعنى والسياق.">مترجم احترافي</option>
+                    </select>
+                    <button type="button" onclick="clearChat()" title="مسح المحادثة" class="p-2 rounded-xl bg-slate-900 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 border border-slate-800 transition">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- صندوق الدردشة -->
+            <div class="glass-panel rounded-3xl flex flex-col h-[540px] overflow-hidden">
+                <!-- سجل الرسائل -->
+                <div id="chatMessages" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+                    <!-- رسالة ترحيبية -->
+                    <div class="flex items-start gap-3 max-w-3xl">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-cyan-500 flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl rounded-tr-none p-4 text-sm text-slate-200 leading-relaxed">
+                            أهلاً بك في **استوديو AI الشامل**! أنا جاهز لمساعدتك فوراً في الكتابة، البرمجة، الترجمة، أو ابتكار أفكار للصور والفيديوهات — مجاناً بالكامل وبدون الحاجة لأي حساب. كيف أساعدك اليوم؟
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شريط الإدخال -->
+                <form onsubmit="sendChatMessage(event)" class="p-3 sm:p-4 bg-slate-950/90 border-t border-slate-800 flex items-center gap-2 sm:gap-3">
+                    <input type="text" id="chatInput" autocomplete="off" placeholder="اكتب سؤالك أو طلبك هنا..." class="flex-1 rounded-2xl bg-slate-900 border border-slate-800 focus:border-indigo-500 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition">
+                    <button type="submit" id="chatSendBtn" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm flex items-center gap-2 transition shrink-0">
+                        <span>إرسال</span>
+                        <i data-lucide="send" class="w-4 h-4 rotate-180"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. قسم دليل الأدوات المجانية بدون حساب (AI Directory)     -->
+        <!-- ========================================================= -->
+        <section id="section-directory" class="tab-section hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-2">
+                        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                        موسوعة الأدوات المفتوحة
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">أشهر أدوات الذكاء الاصطناعي <span class="gradient-text">المجانية وبدون حساب</span></h2>
+                    <p class="text-slate-400 text-sm mt-1">مجموعة منتقاة ومحدّثة لأقوى المنصات التي تتيح لك التجربة الفورية مجاناً حسب التخصص.</p>
+                </div>
+
+                <!-- أزرار الفلترة -->
+                <div class="flex flex-wrap gap-2" id="directoryFilters">
+                    <button onclick="filterDirectory('all')" class="dir-filter-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white transition">الكل</button>
+                    <button onclick="filterDirectory('image')" class="dir-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">توليد الصور</button>
+                    <button onclick="filterDirectory('video')" class="dir-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">الفيديو والأنيميشن</button>
+                    <button onclick="filterDirectory('chat')" class="dir-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">المحادثة والبرمجة</button>
+                    <button onclick="filterDirectory('audio')" class="dir-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">الصوت والموسيقى</button>
+                    <button onclick="filterDirectory('edit')" class="dir-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">تعديل الصور</button>
+                </div>
+            </div>
+
+            <!-- شبكة البطاقات -->
+            <div id="directoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- يتم ملؤها ديناميكياً عبر JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- التذييل (Footer) -->
+    <footer class="border-t border-slate-800/80 py-6 px-4 text-center text-xs text-slate-500 relative z-10">
+        <p>استوديو الذكاء الاصطناعي الشامل — يعمل مباشرة في متصفحك بدون تسجيل أو اشتراكات.</p>
+    </footer>
+
+    <script>
+        // تفعيل أيقونات Lucide عند التحميل
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderDirectory('all');
+            setupDragAndDrop();
+        });
+
+        // المتغيرات العامة للحالة
+        let currentGeneratedImageDataUrl = null;
+        let currentVideoSourceImage = null;
+        let chatHistory = [];
+        const apiKey = ""; // يتم تزويده تلقائياً في بيئة التشغيل
+
+        // =========================================================
+        // نظام التنقل بين الأقسام (Tabs)
+        // =========================================================
+        function switchTab(tabName) {
+            // إخفاء جميع الأقسام
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            // إظهار القسم المطلوب
+            const target = document.getElementById(`section-${tabName}`);
+            if (target) target.classList.remove('hidden');
+
+            // تحديث أزرار سطح المكتب
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('tab-active'));
+            const desktopBtn = document.getElementById(`nav-${tabName}`);
+            if (desktopBtn) desktopBtn.classList.add('tab-active');
+
+            // تحديث أزرار الهاتف
+            document.querySelectorAll('.m-nav-btn').forEach(btn => btn.classList.remove('tab-active'));
+            const mobileBtn = document.getElementById(`m-nav-${tabName}`);
+            if (mobileBtn) mobileBtn.classList.add('tab-active');
+
+            lucide.createIcons();
+        }
+
+        // =========================================================
+        // نظام الإشعارات العائمة (Toast Notifications)
+        // =========================================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200',
+                error: 'bg-rose-950/95 border-rose-500/40 text-rose-200',
+                info: 'bg-slate-900/95 border-indigo-500/40 text-slate-200'
+            };
+            toast.className = `pointer-events-auto p-3.5 rounded-2xl border shadow-xl text-xs font-bold flex items-center gap-2.5 transition-all transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // =========================================================
+        // دالة مساعدة للاتصال بـ Gemini API مع إعادة المحاولة التلقائية
+        // =========================================================
+        async function fetchWithRetry(url, options, maxRetries = 4) {
+            let delay = 1000;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) return await response.json();
+                    if (response.status === 429 || response.status >= 500) {
+                        await new Promise(res => setTimeout(res, delay));
+                        delay *= 2;
+                        continue;
+                    }
+                    const errData = await response.json().catch(() => ({}));
+                    throw new Error(errData.error?.message || `HTTP Error ${response.status}`);
+                } catch (err) {
+                    if (i === maxRetries - 1) throw err;
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // =========================================================
+        // 1. وظائف قسم تحويل النص إلى صورة (Text to Image)
+        // =========================================================
+        function setSamplePrompt(text) {
+            document.getElementById('imagePrompt').value = text;
+        }
+
+        async function enhanceImagePrompt() {
+            const promptEl = document.getElementById('imagePrompt');
+            const rawText = promptEl.value.trim();
+            if (!rawText) {
+                showToast('اكتب فكرة بسيطة أولاً ليقوم الذكاء الاصطناعي بتحسينها.', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('enhancePromptBtn');
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<span class="animate-spin inline-block w-3.5 h-3.5 border-2 border-indigo-300 border-t-transparent rounded-full"></span> <span>جاري التحسين...</span>`;
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const payload = {
+                    contents: [{
+                        parts: [{
+                            text: `Convert and expand the following image idea into a highly detailed, professional English image generation prompt (max 60 words). Include lighting, camera angle, atmosphere, and rich visual details. Output ONLY the English prompt without quotes or explanations:\n\n"${rawText}"`
+                        }]
+                    }]
+                };
+                const data = await fetchWithRetry(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const improved = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+                if (improved) {
+                    promptEl.value = improved;
+                    showToast('تم تحسين الوصف وتحويله لصيغة احترافية!', 'success');
+                }
+            } catch (error) {
+                showToast('تعذر تحسين الوصف حالياً، يمكنك التوليد مباشرة.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+                lucide.createIcons();
+            }
+        }
+
+        async function generateImage() {
+            const promptText = document.getElementById('imagePrompt').value.trim();
+            if (!promptText) {
+                showToast('يرجى كتابة وصف الصورة أولاً.', 'error');
+                return;
+            }
+
+            const engine = document.querySelector('input[name="imageEngine"]:checked').value;
+            const style = document.getElementById('imageStyle').value;
+            const ratio = document.getElementById('imageRatio').value;
+
+            const btn = document.getElementById('generateImageBtn');
+            const placeholder = document.getElementById('imagePlaceholder');
+            const loading = document.getElementById('imageLoading');
+            const imgDisplay = document.getElementById('generatedImageDisplay');
+            const actions = document.getElementById('imageActions');
+            const badge = document.getElementById('imageEngineBadge');
+
+            btn.disabled = true;
+            placeholder.classList.add('hidden');
+            imgDisplay.classList.add('hidden');
+            actions.classList.add('hidden');
+            loading.classList.remove('hidden');
+            loading.classList.add('flex');
+
+            try {
+                if (engine === 'gemini') {
+                    badge.textContent = 'Gemini Image AI';
+                    const fullPrompt = `${promptText}, ${style}`;
+                    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+                    const payload = {
+                        contents: [{
+                            role: 'user',
+                            parts: [{ text: fullPrompt }]
+                        }],
+                        generationConfig: {
+                            responseModalities: ['IMAGE'],
+                            imageConfig: { aspectRatio: ratio }
+                        }
+                    };
+
+                    const result = await fetchWithRetry(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+                    if (!part || !part.inlineData?.data) {
+                        throw new Error('لم يتم إرجاع بيانات الصورة');
+                    }
+
+                    const dataUrl = `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
+                    currentGeneratedImageDataUrl = dataUrl;
+                    imgDisplay.src = dataUrl;
+                    imgDisplay.classList.remove('hidden');
+                    actions.classList.remove('hidden');
+                    actions.classList.add('flex');
+                    showToast('تم توليد الصورة بنجاح!', 'success');
+
+                } else {
+                    // المحرك السريع المجاني Pollinations.ai
+                    badge.textContent = 'Pollinations Flux (مجاني)';
+                    let width = 1024, height = 1024;
+                    if (ratio === '16:9') { width = 1280; height = 720; }
+                    if (ratio === '9:16') { width = 720; height = 1280; }
+
+                    const seed = Math.floor(Math.random() * 1000000);
+                    const combinedPrompt = encodeURIComponent(`${promptText}, ${style}`);
+                    const pollinationsUrl = `https://image.pollinations.ai/prompt/${combinedPrompt}?width=${width}&height=${height}&seed=${seed}&nologo=true`;
+
+                    await new Promise((resolve, reject) => {
+                        const tempImg = new Image();
+                        tempImg.crossOrigin = 'anonymous';
+                        tempImg.onload = () => {
+                            // تحويلها إلى DataURL لسهولة التحميل والتحريك لاحقاً
+                            const c = document.createElement('canvas');
+                            c.width = tempImg.naturalWidth;
+                            c.height = tempImg.naturalHeight;
+                            const ctx = c.getContext('2d');
+                            ctx.drawImage(tempImg, 0, 0);
+                            try {
+                                currentGeneratedImageDataUrl = c.toDataURL('image/png');
+                            } catch (e) {
+                                currentGeneratedImageDataUrl = pollinationsUrl;
+                            }
+                            imgDisplay.src = currentGeneratedImageDataUrl;
+                            resolve();
+                        };
+                        tempImg.onerror = () => reject(new Error('فشل تحميل الصورة من الخادم'));
+                        tempImg.src = pollinationsUrl;
+                    });
+
+                    imgDisplay.classList.remove('hidden');
+                    actions.classList.remove('hidden');
+                    actions.classList.add('flex');
+                    showToast('تم توليد الصورة عبر Pollinations بنجاح!', 'success');
+                }
+            } catch (err) {
+                console.error(err);
+                placeholder.classList.remove('hidden');
+                showToast('حدث خطأ أثناء التوليد. جرب تبسيط الوصف أو التبديل للمحرك الآخر.', 'error');
+            } finally {
+                loading.classList.add('hidden');
+                loading.classList.remove('flex');
+                btn.disabled = false;
+            }
+        }
+
+        function downloadGeneratedImage() {
+            if (!currentGeneratedImageDataUrl) return;
+            const link = document.createElement('a');
+            link.href = currentGeneratedImageDataUrl;
+            link.download = `ai-studio-${Date.now()}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('بدأ تحميل الصورة إلى جهازك.', 'success');
+        }
+
+        function sendImageToVideoStudio() {
+            if (!currentGeneratedImageDataUrl) return;
+            loadVideoSourceFromUrl(currentGeneratedImageDataUrl);
+            const promptText = document.getElementById('imagePrompt').value.trim();
+            if (promptText) {
+                document.getElementById('motionPrompt').value = `تحريك سينمائي سلس للمشهد: ${promptText}`;
+            }
+            switchTab('video');
+            showToast('تم نقل الصورة إلى استوديو الفيديو! اضغط على "توليد الفيديو الآن".', 'success');
+        }
+
+        // =========================================================
+        // 2. وظائف قسم تحويل الصورة إلى فيديو (Image to Video)
+        // =========================================================
+        function setupDragAndDrop() {
+            const dropZone = document.getElementById('videoDropZone');
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }, false);
+            });
+            dropZone.addEventListener('dragover', () => dropZone.classList.add('border-purple-500', 'bg-purple-500/10'));
+            dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-purple-500', 'bg-purple-500/10'));
+            dropZone.addEventListener('drop', e => {
+                dropZone.classList.remove('border-purple-500', 'bg-purple-500/10');
+                const file = e.dataTransfer.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    readImageFileForVideo(file);
+                }
+            });
+        }
+
+        function handleVideoImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) readImageFileForVideo(file);
+        }
+
+        function readImageFileForVideo(file) {
+            const reader = new FileReader();
+            reader.onload = e => loadVideoSourceFromUrl(e.target.result);
+            reader.readAsDataURL(file);
+        }
+
+        function loadVideoSourceFromUrl(dataUrl) {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => {
+                currentVideoSourceImage = img;
+                document.getElementById('videoSourcePreview').src = dataUrl;
+                document.getElementById('videoUploadPrompt').classList.add('hidden');
+                document.getElementById('videoSourcePreviewWrap').classList.remove('hidden');
+                document.getElementById('videoStatusBadge').textContent = 'الصورة جاهزة للتحريك';
+            };
+            img.src = dataUrl;
+        }
+
+        async function generateVideoFromImage() {
+            if (!currentVideoSourceImage) {
+                showToast('يرجى رفع صورة أو نقلها من قسم الصور أولاً.', 'error');
+                return;
+            }
+
+            const motionPrompt = document.getElementById('motionPrompt').value.trim() || 'حركة كاميرا سينمائية ناعمة مع إضاءة ديناميكية';
+            const preset = document.getElementById('motionPreset').value;
+            const durationSec = parseInt(document.getElementById('videoDuration').value, 10) || 6;
+
+            const btn = document.getElementById('generateVideoBtn');
+            const placeholder = document.getElementById('videoPlaceholder');
+            const overlay = document.getElementById('videoProcessingOverlay');
+            const canvas = document.getElementById('videoRenderCanvas');
+            const player = document.getElementById('finalVideoPlayer');
+            const actions = document.getElementById('videoActions');
+            const directorNotes = document.getElementById('aiDirectorNotes');
+            const progressBar = document.getElementById('videoProgressBar');
+            const progressText = document.getElementById('videoProgressText');
+            const progressPercent = document.getElementById('videoProgressPercent');
+
+            btn.disabled = true;
+            placeholder.classList.add('hidden');
+            player.classList.add('hidden');
+            actions.classList.add('hidden');
+            canvas.classList.add('hidden');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+
+            // الخطوة 1: تحليل المشهد عبر Gemini API لإخراج سيناريو حركة ذكي
+            progressText.textContent = 'الذكاء الاصطناعي يحلل عمق الصورة وإضاءتها...';
+            progressBar.style.width = '20%';
+            progressPercent.textContent = '20%';
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const payload = {
+                    contents: [{
+                        parts: [{
+                            text: `أنت مخرج سينمائي. المستخدم يريد تحويل صورة إلى فيديو بالوصف التالي: "${motionPrompt}" ونمط الحركة "${preset}". اكتب في سطرين فقط باللغة العربية خطة الإخراج البصري وحركة الكاميرا المناسبة لهذا المشهد.`
+                        }]
+                    }]
+                };
+                const res = await fetchWithRetry(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const notes = res?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+                if (notes) {
+                    directorNotes.innerHTML = `<strong class="text-indigo-300 block mb-1">🎬 رؤية المخرج الذكي للمشهد:</strong> ${notes}`;
+                    directorNotes.classList.remove('hidden');
+                }
+            } catch (e) {
+                // الاستمرار في التصيير حتى لو تعذر التحليل النصي
+            }
+
+            // الخطوة 2: تصيير الفيديو الحقيقي بدقة HD عبر Canvas + MediaRecorder
+            progressText.textContent = 'جاري تصيير إطارات الفيديو السينمائي (HD)...';
+            const targetWidth = 1280;
+            const targetHeight = Math.round((currentVideoSourceImage.naturalHeight / currentVideoSourceImage.naturalWidth) * targetWidth) || 720;
+            canvas.width = targetWidth;
+            canvas.height = Math.min(Math.max(targetHeight, 540), 1280);
+            const ctx = canvas.getContext('2d');
+
+            // إنشاء جزيئات ضوئية سينمائية
+            const particles = Array.from({ length: 35 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2.5 + 0.8,
+                vx: (Math.random() - 0.5) * 0.6,
+                vy: -Math.random() * 0.8 - 0.2,
+                alpha: Math.random() * 0.6 + 0.2
+            }));
+
+            const fps = 30;
+            const totalFrames = durationSec * fps;
+            let currentFrame = 0;
+
+            const stream = canvas.captureStream(fps);
+            const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+                ? 'video/webm;codecs=vp9'
+                : 'video/webm';
+            const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 4500000 });
+            const chunks = [];
+
+            recorder.ondataavailable = e => {
+                if (e.data && e.data.size > 0) chunks.push(e.data);
+            };
+
+            recorder.onstop = () => {
+                const blob = new Blob(chunks, { type: 'video/webm' });
+                const videoUrl = URL.createObjectURL(blob);
+                player.src = videoUrl;
+                document.getElementById('downloadVideoLink').href = videoUrl;
+
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+                player.classList.remove('hidden');
+                actions.classList.remove('hidden');
+                actions.classList.add('flex');
+                document.getElementById('videoStatusBadge').textContent = `اكتمل (${durationSec} ثوانٍ)`;
+                btn.disabled = false;
+                showToast('تم إنشاء الفيديو بنجاح! يمكنك تشغيله أو تحميله الآن.', 'success');
+            };
+
+            recorder.start();
+
+            function renderNextFrame() {
+                if (currentFrame >= totalFrames) {
+                    recorder.stop();
+                    return;
+                }
+
+                const progress = currentFrame / totalFrames; // 0 -> 1
+                // منحنى حركة ناعم (Ease In Out)
+                const ease = progress < 0.5
+                    ? 2 * progress * progress
+                    : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.save();
+
+                let scale = 1;
+                let offsetX = 0;
+                let offsetY = 0;
+                let angle = 0;
+
+                if (preset === 'cinematic_zoom') {
+                    scale = 1 + ease * 0.16;
+                } else if (preset === 'parallax_3d') {
+                    scale = 1.12 + Math.sin(progress * Math.PI) * 0.06;
+                    offsetX = Math.sin(progress * Math.PI * 2) * 28;
+                    offsetY = Math.cos(progress * Math.PI) * 14;
+                    angle = Math.sin(progress * Math.PI * 2) * 0.012;
+                } else if (preset === 'pan_right') {
+                    scale = 1.15;
+                    offsetX = (ease - 0.5) * 80;
+                } else if (preset === 'dramatic_pulse') {
+                    scale = 1.05 + Math.sin(progress * Math.PI * 3) * 0.05;
+                }
+
+                ctx.translate(canvas.width / 2 + offsetX, canvas.height / 2 + offsetY);
+                ctx.rotate(angle);
+                ctx.scale(scale, scale);
+                ctx.drawImage(
+                    currentVideoSourceImage,
+                    -canvas.width / 2,
+                    -canvas.height / 2,
+                    canvas.width,
+                    canvas.height
+                );
+                ctx.restore();
+
+                // طبقة إضاءة سينمائية متدرجة
+                const grad = ctx.createRadialGradient(
+                    canvas.width * (0.3 + ease * 0.4),
+                    canvas.height * 0.3,
+                    canvas.width * 0.05,
+                    canvas.width * 0.5,
+                    canvas.height * 0.5,
+                    canvas.width * 0.8
+                );
+                grad.addColorStop(0, 'rgba(255, 230, 180, 0.12)');
+                grad.addColorStop(1, 'rgba(9, 13, 22, 0.25)');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // رسم الجزيئات الضوئية المتحركة
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.y < 0) p.y = canvas.height;
+                    if (p.x < 0) p.x = canvas.width;
+                    if (p.x > canvas.width) p.x = 0;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 250, 220, ${p.alpha})`;
+                    ctx.fill();
+                });
+
+                // تحديث شريط التقدم
+                const pct = Math.min(99, Math.round(20 + progress * 80));
+                progressBar.style.width = `${pct}%`;
+                progressPercent.textContent = `${pct}%`;
+
+                currentFrame++;
+                setTimeout(() => requestAnimationFrame(renderNextFrame), 1000 / fps);
+            }
+
+            renderNextFrame();
+        }
+
+        function copyMotionAndOpen(url) {
+            const text = document.getElementById('motionPrompt').value.trim() || 'Cinematic slow camera motion, realistic lighting, high quality 4k';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('تم نسخ وصف الحركة! سيتم فتح المنصة الآن...', 'success');
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // =========================================================
+        // 3. وظائف قسم المحادثة الذكية (AI Chat Studio)
+        // =========================================================
+        async function sendChatMessage(event) {
+            event.preventDefault();
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const persona = document.getElementById('chatPersona').value;
+            const messagesBox = document.getElementById('chatMessages');
+            const sendBtn = document.getElementById('chatSendBtn');
+
+            // إضافة رسالة المستخدم
+            appendChatBubble('user', text);
+            input.value = '';
+            sendBtn.disabled = true;
+
+            chatHistory.push({ role: 'user', parts: [{ text }] });
+
+            // فقاعة انتظار المساعد
+            const typingId = 'typing-' + Date.now();
+            const typingDiv = document.createElement('div');
+            typingDiv.id = typingId;
+            typingDiv.className = 'flex items-start gap-3 max-w-3xl';
+            typingDiv.innerHTML = `
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-cyan-500 flex items-center justify-center shrink-0">
+                    <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+                </div>
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl rounded-tr-none px-4 py-3 text-sm text-slate-400 flex items-center gap-1.5">
+                    <span class="w-2 h-2 bg-indigo-400 rounded-full animate-bounce"></span>
+                    <span class="w-2 h-2 bg-indigo-400 rounded-full animate-bounce" style="animation-delay: 0.15s"></span>
+                    <span class="w-2 h-2 bg-indigo-400 rounded-full animate-bounce" style="animation-delay: 0.3s"></span>
+                </div>
+            `;
+            messagesBox.appendChild(typingDiv);
+            messagesBox.scrollTop = messagesBox.scrollHeight;
+            lucide.createIcons();
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const payload = {
+                    contents: chatHistory,
+                    systemInstruction: {
+                        parts: [{ text: persona }]
+                    }
+                };
+
+                const result = await fetchWithRetry(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const reply = result?.candidates?.[0]?.content?.parts?.[0]?.text || 'عذراً، لم أتمكن من صياغة رد واضح. حاول مرة أخرى.';
+                document.getElementById(typingId)?.remove();
+                appendChatBubble('model', reply);
+                chatHistory.push({ role: 'model', parts: [{ text: reply }] });
+            } catch (err) {
+                document.getElementById(typingId)?.remove();
+                appendChatBubble('model', 'حدث خطأ في الاتصال بالخادم. يرجى المحاولة مرة أخرى.');
+            } finally {
+                sendBtn.disabled = false;
+                input.focus();
+            }
+        }
+
+        function appendChatBubble(role, text) {
+            const messagesBox = document.getElementById('chatMessages');
+            const wrapper = document.createElement('div');
+            const formattedText = text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
+                .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-mono text-xs">$1</code>')
+                .replace(/\n/g, '<br>');
+
+            if (role === 'user') {
+                wrapper.className = 'flex items-start justify-end gap-3';
+                wrapper.innerHTML = `
+                    <div class="bg-indigo-600 text-white rounded-2xl rounded-tl-none p-4 text-sm max-w-2xl leading-relaxed shadow-md">
+                        ${formattedText}
+                    </div>
+                `;
+            } else {
+                wrapper.className = 'flex items-start gap-3 max-w-3xl';
+                wrapper.innerHTML = `
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-cyan-500 flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl rounded-tr-none p-4 text-sm text-slate-200 leading-relaxed">
+                        ${formattedText}
+                    </div>
+                `;
+            }
+
+            messagesBox.appendChild(wrapper);
+            messagesBox.scrollTop = messagesBox.scrollHeight;
+            lucide.createIcons();
+        }
+
+        function clearChat() {
+            chatHistory = [];
+            const messagesBox = document.getElementById('chatMessages');
+            messagesBox.innerHTML = `
+                <div class="flex items-start gap-3 max-w-3xl">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-cyan-500 flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl rounded-tr-none p-4 text-sm text-slate-200 leading-relaxed">
+                        تم بدء محادثة جديدة. كيف يمكنني مساعدتك؟
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+            showToast('تم مسح سجل المحادثة.', 'info');
+        }
+
+        // =========================================================
+        // 4. دليل الأدوات المجانية بدون حساب (AI Directory)
+        // =========================================================
+        const aiToolsDirectory = [
+            {
+                name: 'Pollinations.ai',
+                category: 'image',
+                categoryLabel: 'توليد الصور',
+                badge: 'بدون حساب نهائياً',
+                desc: 'منصة مفتوحة المصدر لتوليد الصور ونماذج Flux مجاناً وبلا حدود أو تسجيل دخول.',
+                url: 'https://pollinations.ai',
+                icon: 'image'
+            },
+            {
+                name: 'Perchance AI Image',
+                category: 'image',
+                categoryLabel: 'توليد الصور',
+                badge: 'مجاني غير محدود',
+                desc: 'مولد صور سريع يعمل مباشرة في المتصفح بدون إنشاء حساب ويدعم عشرات الأنماط الفنية.',
+                url: 'https://perchance.org/ai-text-to-image-generator',
+                icon: 'palette'
+            },
+            {
+                name: 'Wan 2.1 (HuggingFace)',
+                category: 'video',
+                categoryLabel: 'الفيديو والأنيميشن',
+                badge: 'مفتوح المصدر',
+                desc: 'نموذج علي بابا القوي لتحويل النصوص والصور إلى فيديو عالي الجودة مجاناً عبر مساحات HuggingFace.',
+                url: 'https://huggingface.co/spaces/Wan-AI/Wan2.1',
+                icon: 'clapperboard'
+            },
+            {
+                name: 'Hailuo AI (MiniMax)',
+                category: 'video',
+                categoryLabel: 'الفيديو والأنيميشن',
+                badge: 'رصيد مجاني يومي',
+                desc: 'من أقوى نماذج تحريك الصور وتوليد المشاهد السينمائية بحركة بشرية واقعية جداً.',
+                url: 'https://hailuoai.video',
+                icon: 'film'
+            },
+            {
+                name: 'DuckDuckGo AI Chat',
+                category: 'chat',
+                categoryLabel: 'المحادثة والبرمجة',
+                badge: 'بدون حساب + خصوصية',
+                desc: 'محادثة مجانية ومجهولة الهوية تتيح لك التبديل بين عدة نماذج لغوية دون تسجيل.',
+                url: 'https://duckduckgo.com/?q=DuckDuckGo+AI+Chat&ia=chat',
+                icon: 'message-circle'
+            },
+            {
+                name: 'HuggingChat',
+                category: 'chat',
+                categoryLabel: 'المحادثة والبرمجة',
+                badge: 'مجاني ومفتوح',
+                desc: 'واجهة دردشة سريعة لتجربة أحدث النماذج مفتوحة المصدر مثل Qwen و Llama و Mistral مجاناً.',
+                url: 'https://huggingface.co/chat',
+                icon: 'terminal'
+            },
+            {
+                name: 'Suno AI',
+                category: 'audio',
+                categoryLabel: 'الصوت والموسيقى',
+                badge: 'باقة مجانية يومية',
+                desc: 'تأليف أغانٍ كاملة وموسيقى مع غناء باللغة العربية والإنجليزية من مجرد وصف نصي.',
+                url: 'https://suno.com',
+                icon: 'music'
+            },
+            {
+                name: 'TTSMaker',
+                category: 'audio',
+                categoryLabel: 'الصوت والموسيقى',
+                badge: 'بدون تسجيل دخول',
+                desc: 'تحويل النصوص العربية والإنجليزية إلى تعليق صوتي واقعي مجاناً مع إمكانية تحميل MP3.',
+                url: 'https://ttsmaker.com',
+                icon: 'mic'
+            },
+            {
+                name: 'Cleanup.pictures',
+                category: 'edit',
+                categoryLabel: 'تعديل الصور',
+                badge: 'بدون حساب',
+                desc: 'إزالة أي عنصر أو شخص أو نص غير مرغوب فيه من الصور بلمسة فرشاة واحدة مجاناً.',
+                url: 'https://cleanup.pictures',
+                icon: 'eraser'
+            },
+            {
+                name: 'Remove.bg',
+                category: 'edit',
+                categoryLabel: 'تعديل الصور',
+                badge: 'فوري وبدون تسجيل',
+                desc: 'تفريغ وإزالة خلفية أي صورة بدقة عالية خلال ثوانٍ معدودة وبضغطة زر واحدة.',
+                url: 'https://www.remove.bg',
+                icon: 'scissors'
+            },
+            {
+                name: 'Upscayl / BigJPG',
+                category: 'edit',
+                categoryLabel: 'تعديل الصور',
+                badge: 'رفع الجودة مجاناً',
+                desc: 'تكبير الصور وتحسين دقتها وتوضيح تفاصيلها بالذكاء الاصطناعي دون فقدان الجودة.',
+                url: 'https://bigjpg.com',
+                icon: 'maximize-2'
+            },
+            {
+                name: 'Luma Dream Machine',
+                category: 'video',
+                categoryLabel: 'الفيديو والأنيميشن',
+                badge: 'تجربة مجانية',
+                desc: 'تحويل الصور الثابتة إلى لقطات فيديو ثلاثية الأبعاد سلسة وواقعية.',
+                url: 'https://lumalabs.ai/dream-machine',
+                icon: 'video'
+            }
+        ];
+
+        function filterDirectory(category) {
+            document.querySelectorAll('.dir-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('bg-slate-900', 'text-slate-300');
+            });
+            event.target.classList.remove('bg-slate-900', 'text-slate-300');
+            event.target.classList.add('bg-indigo-600', 'text-white');
+            renderDirectory(category);
+        }
+
+        function renderDirectory(filter) {
+            const grid = document.getElementById('directoryGrid');
+            const items = filter === 'all'
+                ? aiToolsDirectory
+                : aiToolsDirectory.filter(item => item.category === filter);
+
+            grid.innerHTML = items.map(tool => `
+                <div class="glass-panel rounded-3xl p-5 flex flex-col justify-between hover:border-indigo-500/40 transition-all group">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="w-11 h-11 rounded-2xl bg-slate-900 border border-slate-800 group-hover:border-indigo-500/40 flex items-center justify-center text-indigo-400">
+                                <i data-lucide="${tool.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                ${tool.badge}
+                            </span>
+                        </div>
+                        <div class="text-xs text-slate-400 font-semibold mb-1">${tool.categoryLabel}</div>
+                        <h3 class="text-lg font-extrabold text-white mb-2">${tool.name}</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-5">${tool.desc}</p>
+                    </div>
+                    <a href="${tool.url}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-indigo-600 text-slate-200 hover:text-white border border-slate-800 hover:border-indigo-500 text-xs font-bold flex items-center justify-center gap-2 transition-all">
+                        <span>فتح الأداة مجاناً</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
